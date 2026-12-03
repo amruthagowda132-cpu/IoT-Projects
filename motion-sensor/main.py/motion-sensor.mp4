@@ -1,1 +1,38 @@
+// Motion Sensor (PIR) Project
+// Detects movement and turns ON LED
 
+const int pirPin = 2;      // PIR sensor output pin
+const int ledPin = 13;     // LED pin
+
+int motionState = LOW;
+
+void setup() {
+  pinMode(pirPin, INPUT);
+  pinMode(ledPin, OUTPUT);
+
+  Serial.begin(9600);
+  Serial.println("Motion Sensor System Ready...");
+}
+
+void loop() {
+  int sensorValue = digitalRead(pirPin);
+
+  if (sensorValue == HIGH) {
+    digitalWrite(ledPin, HIGH);
+
+    if (motionState == LOW) {
+      Serial.println("Motion Detected!");
+      motionState = HIGH;
+    }
+  }
+  else {
+    digitalWrite(ledPin, LOW);
+
+    if (motionState == HIGH) {
+      Serial.println("Motion Stopped!");
+      motionState = LOW;
+    }
+  }
+
+  delay(100);
+}
